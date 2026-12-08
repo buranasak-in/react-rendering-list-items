@@ -1,0 +1,169 @@
+
+/* =========================
+   Global
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5f4f0;
+  color: #292820;
+  font-family: "Inter", "Arial", sans-serif;
+}
+
+.App {
+  min-height: 100vh;
+  padding: 60px 7%;
+}
+
+/* =========================
+   Movie Grid
+========================= */
+
+.movie-list-section {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* =========================
+   Movie Card
+========================= */
+
+.movie-list-section > div {
+  background-color: #ffffff;
+  border: 1px solid #eae8e1;
+  border-radius: 8px;
+  overflow: hidden;
+  padding-bottom: 20px;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.movie-list-section > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(40, 38, 30, 0.07);
+}
+
+/* =========================
+   Movie Image
+========================= */
+
+.movie-list-section img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background-color: #eeece6;
+
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.movie-list-section img:hover {
+  transform: scale(1.03);
+}
+
+/* =========================
+   Movie Title
+========================= */
+
+.movie-list-section h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #292820;
+  margin: 20px 18px 8px;
+}
+
+/* =========================
+   Movie Information
+========================= */
+
+.movie-list-section p {
+  color: #88867f;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 5px 18px;
+}
+
+/* =========================
+   Genres
+========================= */
+
+.movie-list-section ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: 14px 18px;
+}
+
+.movie-list-section li {
+  color: #777267;
+  background-color: #f4f2ed;
+  border: 1px solid #eae8e1;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 30px;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.movie-list-section li:hover {
+  background-color: #383730;
+  color: #ffffff;
+  border-color: #292820;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 1100px) {
+  .movie-list-section {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .App {
+    padding: 40px 5%;
+  }
+
+  .movie-list-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .movie-list-section h2 {
+    font-size: 15px;
+    margin: 14px 12px 6px;
+  }
+
+  .movie-list-section p {
+    margin: 5px 12px;
+  }
+
+  .movie-list-section ul {
+    margin: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-list-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .movie-list-section img {
+    aspect-ratio: 4 / 3;
+  }
+}
